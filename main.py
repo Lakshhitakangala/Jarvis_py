@@ -3,18 +3,21 @@ import webbrowser
 import pyttsx3
 
 recognizer = sr.Recognizer()
-engine = pyttsx3.init()
+
 def speak(text):
-    engine.say(text)
-    engine.runAndWait()
+    voice = pyttsx3.init('sapi5')
+    voice.setProperty('volume', 1.0)
+    voice.say(text)
+    voice.runAndWait()
+    voice.stop()
 
 def processcommand(c):
-    print(c)
+    pass
 
-if__name__ = "__main__"
-speak("Intilizing jarvis")
+if __name__ == "__main__":
+ speak("Initializing jarvis")
 
-while True:
+ while True:
     # listen to the wake word jarvis 
     #obtain the audio from microphone
     r = sr.Recognizer()
@@ -25,10 +28,10 @@ while True:
             audio = r.listen(source , timeout=5, phrase_time_limit=5)
         word = r.recognize_google(audio)
         
-        if (word.lower()== "jarvis"):
-            speak("ya")
-            # listen for command
-            with sr.Microphone() as source:
+        if word.lower().strip() == "jarvis":
+         speak("I am here")
+         # listen for command
+         with sr.Microphone() as source:
                 print ("jarvis active...")
                 audio = r.listen(source)
                 command = r.recognize_google(audio)
