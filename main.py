@@ -12,7 +12,16 @@ def speak(text):
     voice.stop()
 
 def processcommand(c):
-    pass
+    if "open google" in c.lower():
+        webbrowser.open("https://google.com")
+    elif "open instagram" in c.lower():
+        webbrowser.open("https://instagram.com")
+    elif "open facebook" in c.lower():
+        webbrowser.open("https://facebook.com")
+    elif "open linkedin" in c.lower():
+            webbrowser.open("https://linkedin.com")
+    elif "open youtube" in c.lower():
+            webbrowser.open("https://youtube.com")
 
 if __name__ == "__main__":
  speak("Initializing jarvis")
@@ -29,7 +38,7 @@ if __name__ == "__main__":
         word = r.recognize_google(audio)
         
         if word.lower().strip() == "jarvis":
-         speak("I am here")
+         speak("am here")
          # listen for command
          with sr.Microphone() as source:
                 print ("jarvis active...")
