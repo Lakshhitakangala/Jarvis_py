@@ -1,8 +1,18 @@
 import speech_recognition as sr
 import webbrowser
 import pyttsx3
+import musiclibrary
+import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+newsapi = os.getenv("NEWS_API_KEY")
+
 
 recognizer = sr.Recognizer()
+
 
 def speak(text):
     voice = pyttsx3.init('sapi5')
@@ -22,6 +32,29 @@ def processcommand(c):
             webbrowser.open("https://linkedin.com")
     elif "open youtube" in c.lower():
             webbrowser.open("https://youtube.com")
+    elif c.lower().startswith("play"):
+        song = c.lower().split(" ")[1]
+        link = musiclibrary.music[song]
+        webbrowser.open(link)
+    elif "news" in c.lower():
+        r = requests.get(
+    "https://newsapi.org/v2/top-headlines",
+    params={
+        "country": "us",
+        "apiKey": newsapi
+    }
+)
+        print(r.status_code)
+
+        data = r.json()
+
+        print(data)
+
+        articles = data.get("articles", [])
+
+        for article in articles[:5]:
+         speak(article["title"])
+
 
 if __name__ == "__main__":
  speak("Initializing jarvis")
