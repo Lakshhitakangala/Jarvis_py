@@ -2,7 +2,5 @@
 __pycache__/
 *.pyc
 .env
-.venv313/
-__pycache__/
-musiclibrary.py
+
 
