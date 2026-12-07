@@ -5,6 +5,7 @@ import musiclibrary
 import requests
 import os
 from dotenv import load_dotenv
+from client import aiProcess
 
 load_dotenv()
 
@@ -44,6 +45,11 @@ def processcommand(c):
         "apiKey": newsapi
     }
 )
+    else :
+        #let genai handle the request 
+        
+
+
         print(r.status_code)
 
         data = r.json()
