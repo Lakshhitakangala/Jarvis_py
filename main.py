@@ -45,10 +45,6 @@ def processcommand(c):
         "apiKey": newsapi
     }
 )
-    else :
-        #let genai handle the request 
-        
-
 
         print(r.status_code)
 
@@ -61,11 +57,19 @@ def processcommand(c):
         for article in articles[:5]:
          speak(article["title"])
 
+    else :
+       
+        #let genai handle the request 
+        #call the function from client.py
+        output = aiProcess(c)
+        speak(output)
+
 
 if __name__ == "__main__":
  speak("Initializing jarvis")
 
  while True:
+   
     # listen to the wake word jarvis 
     #obtain the audio from microphone
     r = sr.Recognizer()
@@ -78,6 +82,7 @@ if __name__ == "__main__":
         
         if word.lower().strip() == "jarvis":
          speak("am here")
+         
          # listen for command
          with sr.Microphone() as source:
                 print ("jarvis active...")
